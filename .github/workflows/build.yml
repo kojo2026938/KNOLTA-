@@ -88,7 +88,7 @@ jobs:
           <manifest xmlns:android="http://schemas.android.com/apk/res/android">
               <uses-permission android:name="android.permission.INTERNET" />
               <application
-                  android:label="Mass Sheet"
+                  android:label="KNOLTA"
                   android:icon="@mipmap/ic_launcher"
                   android:allowBackup="true"
                   android:theme="@android:style/Theme.DeviceDefault.Light.NoActionBar">
@@ -161,7 +161,7 @@ jobs:
                           ContentValues v = new ContentValues();
                           v.put(MediaStore.Images.Media.DISPLAY_NAME, name);
                           v.put(MediaStore.Images.Media.MIME_TYPE, "image/png");
-                          v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/Mass Sheets");
+                          v.put(MediaStore.Images.Media.RELATIVE_PATH, Environment.DIRECTORY_PICTURES + "/KNOLTA");
                           v.put(MediaStore.Images.Media.IS_PENDING, 1);
                           Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
                           if (uri == null) {
@@ -199,4 +199,4 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release delete latest --yes --cleanup-tag || true
-          gh release create latest app/build/outputs/apk/debug/app-debug.apk --title "Mass Sheet (debug APK)" --notes "Latest debug build. Tap app-debug.apk below to download and install." --target "$GITHUB_SHA"
+          gh release create latest app/build/outputs/apk/debug/app-debug.apk --title "KNOLTA (debug APK)" --notes "Latest debug build. Tap app-debug.apk below to download and install." --target "$GITHUB_SHA"
